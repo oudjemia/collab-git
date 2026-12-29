@@ -1,6 +1,6 @@
 import { expect, type Locator, type Page } from "@playwright/test"
 
-export class connexionPage {
+export class ConnexionPage {
     readonly page: Page
 
     constructor(p: Page) {
@@ -8,26 +8,23 @@ export class connexionPage {
     }
 
     element = {
-        email: () => this.page.locator("#champ-email"),
-        password: () => this.page.locator("#champ-password"),
-        seconnecter: () => this.page.locator("#bouton-connexion"),
-       erreur:()=>this.page.locator('[data-testid="message-erreur-texte"]')
+        email_input: () => this.page.locator("#champ-email"),
+        pass_input: () => this.page.locator("#champ-password"),
+        bt_cnx: () => this.page.locator("#bouton-connexion"),
+        msg_erreur: () => this.page.locator("[data-testid='message-erreur-texte']")
     }
-
 
     // mÃ©thodes
-    async saisirEmail(valeur: string) {
-        await this.element.email().fill(valeur)
+    async saisirEmail(email: string): Promise<void> {
+        await this.element.email_input().fill(email)
     }
-
-    async saisirpassword(valeur: string) {
-        await this.element.password().fill(valeur)
+    async saisirPassword(pass: string): Promise<void> {
+        await this.element.pass_input().fill(pass)
     }
-    async cliquerSeconnecter() {
-        await this.element.seconnecter().click()
+    async cliquebutton(): Promise<void> {
+        await this.element.bt_cnx().click()
     }
-     getmserreur(){
-        return this.element.erreur()
+    getmessage(){
+        return this.element.msg_erreur()
     }
-    
 }
